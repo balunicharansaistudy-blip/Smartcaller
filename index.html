@@ -1,301 +1,136 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>SmartCall AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>SmartCall AI</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;
-font-family:Arial,sans-serif}
-header{padding:22px;background:#111c30}
-header h1{margin:0;color:#60a5fa}
-header p{color:#94a3b8}
-main{padding:16px;max-width:1000px;margin:auto}
-.card{background:#172338;padding:17px;border-radius:14px;
-margin-bottom:15px;border:1px solid #293951}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#22334c;padding:15px;border-radius:12px}
-.stat strong{display:block;font-size:26px;margin-top:8px}
-h2{font-size:18px;margin-top:0}
-input,textarea,select,button{
-width:100%;padding:12px;margin:6px 0;border-radius:8px;
-border:1px solid #40516a;background:#101b2d;color:white;
-font-size:14px}
-button{background:#2563eb;border:0;font-weight:bold}
-button.secondary{background:#334155}
-button.danger{background:#991b1b}
-button:disabled{opacity:.45}
-.contact{padding:12px;border-bottom:1px solid #35445a}
-.contact b{display:block;margin-bottom:5px}
-small{color:#a5b4fc}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1}
-.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:15px}
-.tabs button{min-width:100px}
-.hidden{display:none}
-.tag{font-size:12px;color:#93c5fd}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:20px;background:#111c30}header h1{margin:0;color:#60a5fa}header p{color:#94a3b8}
+main{padding:16px;max-width:1000px;margin:auto}.card{background:#172338;padding:17px;border-radius:14px;margin-bottom:15px;border:1px solid #293951}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#22334c;padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:25px;margin-top:8px}h2{font-size:18px;margin-top:0}
+input,textarea,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #40516a;background:#101b2d;color:white;font-size:14px}
+button{background:#2563eb;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#334155}button.danger{background:#991b1b}
+button:disabled{opacity:.45;cursor:not-allowed}.contact{padding:12px;border-bottom:1px solid #35445a}.contact b{display:block;margin-bottom:5px}
+small,.muted{color:#a5b4fc}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:15px}
+.tabs button{min-width:100px}.hidden{display:none}.tag{font-size:12px;color:#93c5fd}.status{padding:10px;border-radius:8px;background:#22334c;margin:8px 0}
+label{display:block;margin:8px 0}input[type=checkbox]{width:auto}.notice{font-size:13px;color:#cbd5e1;line-height:1.5}
+</style></head>
 <body>
-<header>
-<h1>☎ SmartCall AI</h1>
-<p>Your contact and calling management dashboard</p>
-</header>
+<header><h1>☎ SmartCall AI</h1><p>Multilingual recruitment calling dashboard</p></header>
 <main>
 <div class="tabs">
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('contacts')">Contacts</button>
-<button onclick="show('script')">Script</button>
-<button onclick="show('settings')">Settings</button>
+<button onclick="show('dashboard')">Dashboard</button><button onclick="show('contacts')">Contacts</button>
+<button onclick="show('script')">Calling Script</button><button onclick="show('settings')">Settings</button>
 </div>
-
 <section id="dashboard">
-<div class="card">
-<h2>Calling Overview</h2>
-<div class="grid" id="stats"></div>
-</div>
-<div class="card">
-<h2>Recent Activity</h2>
-<div id="recent"></div>
-</div>
+<div class="card"><h2>Calling Overview</h2><div class="grid" id="stats"></div></div>
+<div class="card"><h2>Recent Activity</h2><div id="recent"></div></div>
 </section>
-
 <section id="contacts" class="hidden">
-<div class="card">
-<h2>Add Contact</h2>
-<input id="name" placeholder="Customer name">
-<input id="phone" placeholder="Phone number" type="tel">
-<label><input id="consent" type="checkbox" style="width:auto">
-Customer has agreed to receive calls</label>
+<div class="card"><h2>Add Contact</h2>
+<input id="name" placeholder="Candidate name"><input id="phone" placeholder="+919876543210 (international format)" type="tel">
+<label><input id="consent" type="checkbox"> Candidate has explicitly agreed to receive recruitment calls</label>
 <button onclick="addContact()">Add Contact</button>
-</div>
-
-<div class="card">
-<h2>Import Contacts CSV</h2>
-<p class="tag">Format: Name,Phone,Consent (yes/no)</p>
-<input type="file" id="csv" accept=".csv">
-<button onclick="importCSV()">Import CSV</button>
-</div>
-
-<div class="card">
-<h2>Customer List</h2>
-<input id="search" placeholder="Search name or phone..."
-oninput="render()">
-<select id="filter" onchange="render()">
-<option value="All">All contacts</option>
-<option>Interested</option>
-<option>Not Interested</option>
-<option>Call Later</option>
-<option>No Answer</option>
-<option>Not Reachable</option>
-<option>Completed</option>
-<option>Pending</option>
-</select>
-<div id="list"></div>
-</div>
+<p class="notice">Keep the date, source and wording of consent in your official CRM. This browser checkbox alone is not proof of consent.</p></div>
+<div class="card"><h2>Candidate List</h2><input id="search" placeholder="Search name or phone" oninput="render()">
+<select id="filter" onchange="render()"><option value="All">All contacts</option><option>Pending</option><option>Interested</option><option>Not Interested</option><option>Call Later</option><option>No Answer</option><option>Completed</option></select>
+<div id="list"></div></div>
 </section>
-
 <section id="script" class="hidden">
-<div class="card">
-<h2>My Calling Script</h2>
-<textarea id="scriptText" rows="12"
-placeholder="Paste your company-approved calling script here..."></textarea>
-<button onclick="saveScript()">Save Script</button>
-<p id="saved"></p>
-</div>
-<div class="card">
-<h2>AI Conversation Setup</h2>
-<p>AI introduction:</p>
-<input id="intro" value="Hello! I am an AI calling assistant calling on behalf of the company.">
-<p class="tag">Voice and AI conversation services require a secure backend integration.</p>
-<button onclick="saveIntro()">Save Introduction</button>
-</div>
+<div class="card"><h2>Recruitment Conversation</h2>
+<p class="notice">The AI introduces itself as an AI assistant, detects English/Hindi/Telugu, asks one question at a time, and avoids inventing job terms.</p>
+<textarea id="scriptText" rows="8">Role: Delivery Associate
+Ask: interest in the role, current location, previous delivery company, delivery experience, availability and preferred callback time.
+Do not promise salary, incentives, shifts or selection. Refer unknown questions to a human recruiter.</textarea>
+<button onclick="saveScript()">Save Notes</button><p id="saved"></p></div>
 </section>
-
 <section id="settings" class="hidden">
-<div class="card">
-<h2>Calling Settings</h2>
-<p>Only contacts with recorded permission should be considered for calling.</p>
-<label><input type="checkbox" id="allowed" style="width:auto">
-Enable click-to-call for permitted contacts</label>
-<p class="tag">This starter app does not make automated AI calls or spoof caller ID.</p>
-<button onclick="saveSettings()">Save Settings</button>
-</div>
-<div class="card">
-<h2>Export Reports</h2>
-<button onclick="exportCSV()">Download Contact Report CSV</button>
-<button class="danger" onclick="clearData()">Delete All App Data</button>
-</div>
+<div class="card"><h2>Secure Connection</h2><input id="adminToken" type="password" placeholder="Admin token (from server .env)">
+<p class="notice">The token is used only for this browser session and is not saved. API keys remain on the server.</p>
+<div id="health" class="status">Checking server…</div><button onclick="checkHealth()">Check Server</button></div>
+<div class="card"><h2>Language Behaviour</h2><p>English → English · Hindi → हिन्दी · Telugu → తెలుగు</p>
+<p class="notice">The candidate can change language at any time. If speech recognition is uncertain, the AI asks their preferred language.</p></div>
+<div class="card"><h2>Reports</h2><button onclick="exportCSV()">Export Contacts CSV</button><button class="danger" onclick="clearData()">Delete Local Contacts</button></div>
 </section>
-
-<div id="detail" class="hidden card">
-<button class="secondary" onclick="closeDetail()">← Back</button>
-<div id="detailContent"></div>
-</div>
+<section id="detail" class="hidden card"><button class="secondary" onclick="show('contacts')">← Back</button><div id="detailContent"></div></section>
 </main>
-
 <script>
-let contacts=JSON.parse(localStorage.getItem('sc_contacts')||'[]');
-let script=localStorage.getItem('sc_script')||'';
-let intro=localStorage.getItem('sc_intro')||
-'Hello! I am an AI calling assistant calling on behalf of the company.';
-let enabled=localStorage.getItem('sc_enabled')==='true';
-
-function save(){
- localStorage.setItem('sc_contacts',JSON.stringify(contacts));
-}
-function show(id){
- ['dashboard','contacts','script','settings','detail']
- .forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- if(id==='dashboard')dashboard();
- if(id==='contacts')render();
-}
+let contacts=JSON.parse(localStorage.getItem("sc_contacts")||"[]");
+let script=localStorage.getItem("sc_script")||"";
+let callLog=JSON.parse(localStorage.getItem("sc_calls")||"[]");
+let adminToken="";
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("sc_contacts",JSON.stringify(contacts));localStorage.setItem("sc_calls",JSON.stringify(callLog));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function show(id){["dashboard","contacts","script","settings","detail"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");if(id==="dashboard")dashboard();if(id==="contacts")render();}
 function addContact(){
- let n=document.getElementById('name').value.trim();
- let p=document.getElementById('phone').value.trim();
- let c=document.getElementById('consent').checked;
- if(!n||!p){alert('Enter name and phone number');return}
- if(!/^[+0-9 ()-]{7,20}$/.test(p)){
- alert('Enter a valid phone number');return}
- contacts.push({id:Date.now(),name:n,phone:p,
- consent:c,status:'Pending',notes:'',history:[]});
- save();render();
- document.getElementById('name').value='';
- document.getElementById('phone').value='';
- document.getElementById('consent').checked=false;
-}
-function importCSV(){
- let file=document.getElementById('csv').files[0];
- if(!file)return alert('Choose a CSV file');
- let reader=new FileReader();
- reader.onload=e=>{
- let lines=e.target.result.split(/\r?\n/).slice(1);
- lines.forEach(line=>{
- let a=line.split(',');
- if(a.length<2)return;
- let n=a[0].trim(),p=a[1].trim();
- if(n&&p){
- contacts.push({id:Date.now()+Math.random(),
- name:n,phone:p,consent:/yes|true|1/i.test(a[2]||''),
- status:'Pending',notes:'',history:[]});
- }
- });
- save();render();alert('Import completed');
- };
- reader.readAsText(file);
+ const n=$("name").value.trim(),p=$("phone").value.trim(),c=$("consent").checked;
+ if(!n||!p)return alert("Enter candidate name and phone.");
+ if(!/^\+[1-9]\d{7,14}$/.test(p))return alert("Use international format, e.g. +919876543210.");
+ contacts.unshift({id:crypto.randomUUID(),name:n,phone:p,consent:c,status:"Pending",notes:"",history:[]});
+ persist();render();$("name").value="";$("phone").value="";$("consent").checked=false;
 }
 function render(){
- let q=(document.getElementById('search')?.value||'').toLowerCase();
- let f=document.getElementById('filter')?.value||'All';
- let arr=contacts.filter(c=>
- (c.name.toLowerCase().includes(q)||c.phone.includes(q))&&
- (f==='All'||c.status===f));
- document.getElementById('list').innerHTML=arr.map(c=>`
- <div class="contact">
- <b>${esc(c.name)}</b>
- <small>${esc(c.phone)}</small>
- <p>Status: ${esc(c.status)}</p>
- <button onclick="details(${c.id})">View Details</button>
- </div>`).join('')||'<p>No contacts found.</p>';
+ const q=($("search")?.value||"").toLowerCase(),f=$("filter")?.value||"All";
+ const arr=contacts.filter(c=>(c.name.toLowerCase().includes(q)||c.phone.includes(q))&&(f==="All"||c.status===f));
+ $("list").innerHTML=arr.map(c=>`<div class="contact"><b>${esc(c.name)}</b><small>${esc(c.phone)}</small><p>Status: ${esc(c.status)} · Permission: ${c.consent?"Recorded":"Not recorded"}</p><div class="row"><button onclick="details('${c.id}')">Details</button><button ${!c.consent?"disabled":""} onclick="startCall('${c.id}')">Start AI Call</button></div></div>`).join("")||"<p>No candidates found.</p>";
 }
 function details(id){
- let c=contacts.find(x=>x.id==id);if(!c)return;
- show('detail');
- document.getElementById('detailContent').innerHTML=`
- <h2>${esc(c.name)}</h2>
- <p>${esc(c.phone)}</p>
- <p>Permission: ${c.consent?'Recorded':'Not recorded'}</p>
- <label>Call status</label>
- <select id="newStatus">
- ${['Pending','Interested','Not Interested','Call Later',
- 'No Answer','Not Reachable','Completed'].map(s=>
- `<option ${s===c.status?'selected':''}>${s}</option>`).join('')}
- </select>
- <label>Call notes</label>
- <textarea id="notes">${esc(c.notes)}</textarea>
- <button onclick="update(${c.id})">Save Result</button>
- <button class="secondary" onclick="dial(${c.id})"
- ${(!c.consent||!enabled)?'disabled':''}>Open Phone Dialer</button>
- <h3>Call History</h3>
- <div>${(c.history||[]).map(h=>
- `<p>${esc(h.date)} — ${esc(h.status)}<br>${esc(h.notes)}</p>`
- ).join('')||'No history yet'}</div>
- <button class="danger" onclick="removeContact(${c.id})">Delete Contact</button>`;
+ const c=contacts.find(x=>x.id===id);if(!c)return;show("detail");
+ $("detailContent").innerHTML=`<h2>${esc(c.name)}</h2><p>${esc(c.phone)}</p><p>Permission: ${c.consent?"Recorded":"Not recorded"}</p><p>Status: ${esc(c.status)}</p><label>Update status</label><select id="newStatus">${["Pending","Interested","Not Interested","Call Later","No Answer","Completed"].map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select><label>Notes</label><textarea id="notes">${esc(c.notes)}</textarea><button onclick="updateContact('${c.id}')">Save</button><h3>Call history</h3>${(c.history||[]).map(h=>`<div class="status"><b>${esc(h.date)} — ${esc(h.status)}</b><p>${esc(h.summary||"")}</p>${h.autoSummary?`<h4>Automatic call summary</h4><p><b>Outcome:</b> ${esc(h.autoSummary.outcome||"Unknown")}</p><p><b>Language:</b> ${esc(h.autoSummary.language||"Unknown")}</p><p><b>Interest:</b> ${esc(h.autoSummary.interest||"Unknown")}</p><p><b>Location:</b> ${esc(h.autoSummary.location||"Not provided")}</p><p><b>Previous company:</b> ${esc(h.autoSummary.previousCompany||"Not provided")}</p><p><b>Experience:</b> ${esc(h.autoSummary.experience||"Not provided")}</p><p><b>Availability:</b> ${esc(h.autoSummary.availability||"Not provided")}</p><p><b>Callback:</b> ${esc(h.autoSummary.callbackTime||"Not provided")}</p><p><b>Follow-up:</b> ${esc(h.autoSummary.followUp||"")}</p>${(h.autoSummary.keyPoints||[]).map(x=>`<p>• ${esc(x)}</p>`).join("")}`:""}${h.transcript?.length?`<details><summary>Conversation transcript</summary>${h.transcript.map(t=>`<p><b>${esc(t.speaker)}:</b> ${esc(t.text)}</p>`).join("")}</details>`:""}</div>`).join("")||"No history yet"}<button class="danger" onclick="removeContact('${c.id}')">Delete contact</button>`;
 }
-function update(id){
- let c=contacts.find(x=>x.id==id);
- let s=document.getElementById('newStatus').value;
- let n=document.getElementById('notes').value;
- c.status=s;c.notes=n;
- c.history=c.history||[];
- c.history.unshift({date:new Date().toLocaleString(),
- status:s,notes:n});
- save();details(id);
+function updateContact(id){const c=contacts.find(x=>x.id===id);c.status=$("newStatus").value;c.notes=$("notes").value;persist();details(id);}
+async function startCall(id){
+ const c=contacts.find(x=>x.id===id);if(!c||!c.consent)return alert("A recorded permission is required.");
+ if(!confirm(`Start an AI recruitment call to ${c.name} (${c.phone})? The AI will disclose that it is an AI assistant.`))return;
+ adminToken=$("adminToken")?.value||adminToken;
+ if(!adminToken){show("settings");return alert("Enter your server admin token in Settings first.");}
+ try{
+  const r=await fetch("/api/calls",{method:"POST",headers:{"Content-Type":"application/json","x-admin-token":adminToken},body:JSON.stringify({contact:c})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error+(data.details?" — "+JSON.stringify(data.details):""));
+  const item={date:new Date().toLocaleString(),status:data.status||"Queued",callSid:data.callSid||"",appCallId:data.appCallId||"",summary:"Call request accepted. Waiting for call completion and automatic summary."};
+  c.history=c.history||[];c.history.unshift(item);c.status="Pending";callLog.unshift({name:c.name,phone:c.phone,...item});persist();alert("Call request accepted. SmartCall AI will prepare a summary after the call ends.");render();
+  if(data.appCallId) pollCallSummary(c.id, data.appCallId);
+ }catch(e){alert("Call could not be started: "+e.message);}
 }
-function dial(id){
- let c=contacts.find(x=>x.id==id);
- if(!c||!c.consent||!enabled)return;
- location.href='tel:'+c.phone;
+async function pollCallSummary(contactId, appCallId){
+  const started=Date.now();
+  const maxWait=20*60*1000;
+  while(Date.now()-started<maxWait){
+    await new Promise(resolve=>setTimeout(resolve,5000));
+    try{
+      const r=await fetch("/api/calls/"+encodeURIComponent(appCallId)+"/summary",{headers:{"x-admin-token":adminToken}});
+      if(r.status===404) continue;
+      const data=await r.json();
+      const c=contacts.find(x=>x.id===contactId);
+      if(!c) return;
+      const h=(c.history||[]).find(x=>x.appCallId===appCallId);
+      if(h){
+        h.callStatus=data.status;
+        h.transcript=data.transcript||[];
+        h.autoSummary=data.summary||null;
+        if(data.status==="completed"||data.status==="summary_failed"){
+          h.status=data.status==="completed"?"Summary ready":"Summary unavailable";
+          h.summary=data.summary?.outcome||data.summary?.followUp||"Review call details.";
+          persist();dashboard();
+          alert(data.status==="completed"?"Automatic call summary is ready for "+c.name+".":"The call ended, but the automatic summary could not be generated.");
+          return;
+        }
+        persist();
+      }
+    }catch(e){console.warn("Summary polling:",e.message);}
+  }
 }
-function removeContact(id){
- if(!confirm('Delete this contact?'))return;
- contacts=contacts.filter(c=>c.id!=id);
- save();show('contacts');
-}
-function closeDetail(){show('contacts')}
 function dashboard(){
- let statuses=['Total Contacts','Completed','Interested',
- 'Not Interested','Call Later','No Answer','Not Reachable','Pending'];
- let counts=[contacts.length,...statuses.slice(1).map(s=>
- contacts.filter(c=>c.status===s).length)];
- document.getElementById('stats').innerHTML=statuses.map((s,i)=>
- `<div class="stat">${s}<strong>${counts[i]}</strong></div>`).join('');
- document.getElementById('recent').innerHTML=
- contacts.slice(-5).reverse().map(c=>
- `<div class="contact"><b>${esc(c.name)}</b>
- ${esc(c.phone)}<br><small>${esc(c.status)}</small></div>`
- ).join('')||'No activity yet';
+ const statuses=["Total Contacts","Interested","Not Interested","Call Later","Completed","Pending"];
+ $("stats").innerHTML=statuses.map((s,i)=>`<div class="stat">${s}<strong>${i===0?contacts.length:contacts.filter(c=>c.status===s).length}</strong></div>`).join("");
+ $("recent").innerHTML=callLog.slice(0,6).map(x=>`<div class="contact"><b>${esc(x.name)}</b>${esc(x.phone)}<br><small>${esc(x.status)} · ${esc(x.date)}</small></div>`).join("")||"No calls yet.";
 }
-function saveScript(){
- script=document.getElementById('scriptText').value;
- localStorage.setItem('sc_script',script);
- document.getElementById('saved').textContent='Script saved!';
-}
-function saveIntro(){
- intro=document.getElementById('intro').value;
- localStorage.setItem('sc_intro',intro);
- alert('Saved');
-}
-function saveSettings(){
- enabled=document.getElementById('allowed').checked;
- localStorage.setItem('sc_enabled',enabled);
- alert('Settings saved');
-}
-function exportCSV(){
- let rows=[['Name','Phone','Consent','Status','Notes']];
- contacts.forEach(c=>rows.push([c.name,c.phone,c.consent,c.status,c.notes]));
- let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
- let a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
- a.download='SmartCall-report.csv';a.click();
- URL.revokeObjectURL(a.href);
-}
-function clearData(){
- if(!confirm('Permanently delete all app data?'))return;
- contacts=[];save();dashboard();show('dashboard');
-}
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,
- c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-document.getElementById('scriptText').value=script;
-document.getElementById('intro').value=intro;
-document.getElementById('allowed').checked=enabled;
-dashboard();
-</script>
-</body>
-</html>
+function saveScript(){localStorage.setItem("sc_script",$("scriptText").value);$("saved").textContent="Notes saved.";}
+async function checkHealth(){try{const r=await fetch("/api/health"),d=await r.json();$("health").textContent=d.configured?"Server configured.":"Server setup incomplete: "+d.missing.join(", ");}catch{$("health").textContent="Server not reachable."}}
+function exportCSV(){const rows=[["Name","Phone","Consent","Status","Notes"],...contacts.map(c=>[c.name,c.phone,c.consent,c.status,c.notes])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="SmartCall-contacts.csv";a.click();URL.revokeObjectURL(a.href);}
+function removeContact(id){if(!confirm("Delete this contact?"))return;contacts=contacts.filter(c=>c.id!==id);persist();show("contacts");}
+function clearData(){if(!confirm("Delete all locally stored contacts and call history?"))return;contacts=[];callLog=[];persist();dashboard();}
+$("scriptText").value=script||$("scriptText").value;checkHealth();dashboard();
+</script></body></html>
